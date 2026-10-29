@@ -1,0 +1,48 @@
+LUMEN BIKES - STAFF HANDBOOK
+
+Lumen Bikes is a fictional bicycle repair and rental shop. This handbook is
+sample data for trying out AskMyDocs.
+
+
+OPENING HOURS
+
+The shop is open Tuesday to Saturday from 09:00 to 18:00, and on Sunday from
+11:00 to 16:00. The shop is closed on Mondays. On public holidays the shop
+opens from 11:00 to 15:00, except on 25 December and 1 January, when it is
+closed all day.
+
+
+REPAIRS
+
+Every repair starts with a free safety check that takes about 15 minutes.
+A standard service costs 49 euros and includes brake and gear adjustment,
+chain cleaning and tyre pressure. A full service costs 99 euros and also
+includes replacing brake pads and cables when needed.
+
+Customers get a written quote before any repair over 30 euros. Staff must not
+start work above the quoted price without calling the customer first.
+
+Repairs carry a 90-day warranty on labour. Parts carry the manufacturer's
+warranty, which is usually two years.
+
+
+RENTALS
+
+City bikes rent for 15 euros per day and electric bikes for 35 euros per day.
+Customers must show photo ID and leave a deposit of 100 euros for a city bike
+or 300 euros for an electric bike. Helmets and locks are included at no extra
+cost. Late returns are charged 10 euros for each hour past closing time.
+
+
+STAFF LEAVE
+
+Full-time staff have 25 days of paid leave per year. Leave requests must be
+sent to the shop manager at least two weeks in advance. In April, May and
+June, which are the busiest months, no more than one person can be on leave
+at the same time.
+
+
+SAFETY
+
+Staff must wear safety glasses when using the wheel truing stand or the
+grinder. Used oil and old tyres are collected for recycling every Thursday.

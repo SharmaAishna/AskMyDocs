@@ -480,3 +480,6 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# OCR results cached by DocumentLoader
+.ocr-cache/
