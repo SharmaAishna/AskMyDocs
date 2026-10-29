@@ -75,6 +75,8 @@ they could become Gherkin scenarios. Until that's decided, don't add BDD tooling
 
 ## Specs
 
+What's planned next, and in what order, is in [ROADMAP.md](ROADMAP.md).
+
 | # | Feature | Status |
 |---|---|---|
 | [001](001-document-loading.md) | Document loading and OCR | Built |
