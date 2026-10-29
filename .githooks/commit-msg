@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Checks every commit message before the commit is made.
+# Turn it on once per clone:  git config core.hooksPath .githooks
+#
+# Rules:
+#   1. The subject (first line) is at most 72 characters.
+#   2. A blank line separates the subject from the body.
+#   3. There is a body explaining what changed and why.
+# Merge, revert, fixup! and squash! commits skip rules 2 and 3.
+
+msg_file="$1"
+
+# Ignore comment lines that git adds to the editor template.
+message=$(grep -v '^#' "$msg_file")
+subject=$(printf '%s\n' "$message" | sed -n '1p')
+second_line=$(printf '%s\n' "$message" | sed -n '2p')
+body=$(printf '%s\n' "$message" | sed -n '3,$p' | grep -v '^[[:space:]]*$')
+
+errors=()
+
+if [ -z "$subject" ]; then
+    errors+=("The subject line is empty.")
+elif [ "${#subject}" -gt 72 ]; then
+    errors+=("The subject line is ${#subject} characters; keep it to 72 or fewer.")
+fi
+
+if ! printf '%s' "$subject" | grep -qE '^(Merge |Revert "|fixup! |squash! )'; then
+    if [ -n "$second_line" ]; then
+        errors+=("Leave a blank line between the subject and the body.")
+    fi
+    if [ -z "$body" ]; then
+        errors+=("Add a body that explains what changed and why.")
+    fi
+fi
+
+if [ "${#errors[@]}" -gt 0 ]; then
+    echo "Commit rejected by .githooks/commit-msg:" >&2
+    for error in "${errors[@]}"; do
+        echo "  - $error" >&2
+    done
+    exit 1
+fi

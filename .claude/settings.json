@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(git commit*)",
+      "Bash(git push*)",
+      "Bash(git reset*)",
+      "Bash(git rebase*)",
+      "Bash(git cherry-pick*)",
+      "Bash(git merge*)",
+      "Bash(git tag -d*)",
+      "Bash(git tag --delete*)",
+      "Bash(git branch -d*)",
+      "Bash(git branch -D*)",
+      "Bash(git branch --delete*)",
+      "Bash(git update-ref*)",
+      "Bash(git filter-branch*)",
+      "Bash(git rm*)",
+      "Bash(git clean*)",
+      "Bash(git checkout*)",
+      "Bash(git restore*)",
+      "Bash(git stash drop*)",
+      "Bash(git stash clear*)",
+      "Bash(git gc*)",
+      "Bash(git reflog expire*)"
+    ]
+  }
+}
