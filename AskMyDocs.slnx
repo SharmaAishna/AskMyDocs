@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="AskMyDocs.Api/AskMyDocs.Api.csproj" />
+  <Project Path="AskMyDocs.Core/AskMyDocs.Core.csproj" />
+  <Project Path="AskMyDocs.Tests/AskMyDocs.Tests.csproj" />
+</Solution>

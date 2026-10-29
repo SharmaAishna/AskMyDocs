@@ -1,0 +1,11 @@
+@HostAddress = http://localhost:5162
+
+POST {{HostAddress}}/embed-test?text=hello%20world
+Accept: application/json
+
+###
+
+POST {{HostAddress}}/chunk-test
+Accept: application/json
+
+###
