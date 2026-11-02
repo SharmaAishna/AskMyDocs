@@ -48,6 +48,23 @@ Tests are written first. See "Test-driven development" in
   xUnit tests, without `.feature` files or BDD tools; see "Spec-driven, not BDD"
   in [specs/README.md](specs/README.md).
 
+## Issues first
+
+Every piece of work starts with a GitHub issue, before the spec or any code.
+
+1. **Issue:** the title says what will be done; the body gives the goal, a link
+   to the spec (or "spec to write"), and the roadmap phase. Labels: `feature`,
+   `bug`, `refactor`, `docs` or `chore`.
+2. **Branch:** one branch per issue, named `<number>-<short-name>`, for example
+   `12-clean-architecture`. No work happens on `main` directly.
+3. **Spec:** the spec's header links back to the issue (`**Issue:** #12`).
+4. **Commits:** each commit message ends with `Refs #12`, which links it to the
+   issue on GitHub.
+5. **Pull request:** the description starts with `Closes #12`, so merging the
+   PR closes the issue automatically.
+6. **Roadmap:** the item in [specs/ROADMAP.md](specs/ROADMAP.md) is ticked in the
+   same PR.
+
 ## Commits
 
 - One logical change per commit (setup, one feature with its spec and tests,

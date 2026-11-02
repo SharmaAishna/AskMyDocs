@@ -1,6 +1,7 @@
 # NNN — Feature name
 
 **Status:** Draft
+**Issue:** #_number_
 **Code:** _files this feature lives in, once they exist_
 
 ## Goal
