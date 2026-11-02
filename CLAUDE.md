@@ -47,6 +47,23 @@ TDD is required, not optional. See "Test-driven development" in
   tests. Don't add `.feature` files, Reqnroll or SpecFlow unless asked; see
   "Spec-driven, not BDD" in [specs/README.md](specs/README.md).
 
+## Issues first
+
+Every piece of work starts with a GitHub issue, before the spec or any code.
+
+1. **Issue:** create it with `gh issue create`. Title says what will be done;
+   the body gives the goal, a link to the spec (or "spec to write"), and the
+   roadmap phase. Labels: `feature`, `bug`, `refactor`, `docs` or `chore`.
+2. **Branch:** one branch per issue, named `<number>-<short-name>`, for example
+   `12-clean-architecture`. Never work on `main` directly.
+3. **Spec:** the spec's header links back to the issue (`**Issue:** #12`).
+4. **Commits:** each commit message ends with `Refs #12`, which links it to the
+   issue on GitHub.
+5. **Pull request:** open it with `gh pr create`. The description starts with
+   `Closes #12`, so merging the PR closes the issue automatically.
+6. **Roadmap:** tick the item in [specs/ROADMAP.md](specs/ROADMAP.md) in the same
+   PR.
+
 ## Commits
 
 - One logical change per commit (setup, one feature with its spec and tests,
