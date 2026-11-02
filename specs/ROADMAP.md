@@ -1,96 +1,150 @@
 # Roadmap
 
-The plan for AskMyDocs, in the order it will be built. Each feature gets its own
-spec (see [README.md](README.md)) before any code, and is built test first.
+The plan for AskMyDocs, in the order it will be built. Each item gets a GitHub
+issue and a spec (see [README.md](README.md)) before any code, and is built test
+first.
 
-## Where we are
+## Direction
 
-| Done | |
+AskMyDocs is being rebuilt in **Python**. The first version (document loading,
+OCR, chunking, embeddings) was written in .NET. Its specs describe behaviour,
+not C#, so they carry over: each feature is rebuilt from its spec, test first,
+with the .NET code as a reference. When the Python version does everything the
+.NET version does, the .NET code is removed in one commit (it stays in the git
+history).
+
+**Use case:** answering questions about Dutch financial documents (for example
+the VTLB report on debt arrangements), and later helping write sections of
+credit proposals. Only public documents and synthetic data are used, never real
+customer data.
+
+## Stack
+
+| Concern | Choice | Why |
+|---|---|---|
+| Language | Python 3.13 | Stable and supported by all the libraries below, including the speech ones |
+| Project and packages | `uv` | One fast tool for the Python version, virtual environment, dependencies and lock file |
+| Web API | FastAPI | Typed request and response models, OpenAPI docs generated automatically |
+| Settings and data models | Pydantic, pydantic-settings | Validated settings and data at the edges of the app |
+| HTTP client | httpx | Async, with a test transport for faking Ollama |
+| PDF text | pypdf | Pure Python, no system dependencies |
+| Tests | pytest | |
+| Lint and format | ruff | One tool for both; replaces .NET analyzers |
+| Type checking | mypy (strict) | Catches type errors before runtime, like the C# compiler |
+| Architecture rules | import-linter | Enforces Clean Architecture layers in CI |
+| Models | Ollama locally; Azure OpenAI in the cloud | Same interfaces, chosen by a setting |
+
+## Layout
+
+```
+src/askmydocs/
+  domain/          documents, chunks, rules; imports nothing from the layers below
+  application/     use cases and the interfaces (Protocols) they need
+  infrastructure/  Ollama, Azure OpenAI, PDF, web pages, storage
+  api/             FastAPI app; wires everything together
+tests/
+  unit/  integration/  evaluation/
+```
+
+Dependencies only point inward: `api` → `infrastructure` → `application` →
+`domain`. import-linter fails the build if they don't.
+
+## Phase 0: Python foundation
+
+| # | Item |
 |---|---|
-| Document loading with OCR | [001](001-document-loading.md), tests still to write |
-| Chunking | [002](002-chunking.md), fully tested |
-| Embeddings | [003](003-embeddings.md), tests still to write |
-| Sample documents | `AskMyDocs.Api/docs/` |
+| 006 | **Python project setup**: `uv`, `pyproject.toml`, the layout above, ruff, mypy, pytest, import-linter, pre-commit hooks, and the Python section of `CONTRIBUTING.md` |
 
-AskMyDocs can load and prepare documents, but can't answer questions yet.
-
-## Phase 1: Foundation
-
-Get the structure right before adding features, so every later feature fits into
-it.
-
-| # | Item | Why now |
-|---|---|---|
-| [005](005-clean-architecture.md) | **Clean Architecture** with architecture tests | Every later feature (new sources, new models, storage) is a new Infrastructure class. Moving code later is harder. The architecture tests enforce the layers in the build. |
-| — | **Tests for specs 001 and 003**, using fakes for Ollama | All three existing specs reach `Implemented`, and they protect the code during the restructure. |
-| 006 | **Configurable models and settings** (`IOptions` with validation at startup) | Model names are hard-coded today. Phase 5 changes the embedding model, so it must be a setting. |
-
-## Phase 2: Answering questions
-
-The core feature: after this phase, AskMyDocs is a working RAG app.
+## Phase 1: Rebuild what exists, test first
 
 | # | Item | Notes |
 |---|---|---|
-| [004](004-ask-endpoint.md) | **`/ask` endpoint**: index documents, find the closest chunks, answer from them | Vectors stored in memory at first, behind an interface so storage can change later. Answers cite their sources. |
-| 004 | **Prompt-injection baseline** (part of `/ask`) | Needed from the first answer: any document can contain text that tries to give the model instructions. See [Security](#security-prompt-injection) below. |
+| [002](002-chunking.md) | Chunking | Smallest and pure logic: the first feature to port |
+| [003](003-embeddings.md) | Embeddings via Ollama | Async HTTP, faked in tests |
+| [001](001-document-loading.md) | Document loading with OCR | pypdf for text pages, Ollama vision model for scanned pages |
+| [005](005-clean-architecture.md) | Clean Architecture rules | Rewritten for Python: import-linter contracts instead of reflection tests |
+| — | Remove the .NET code | Once Python has every feature above |
 
-## Phase 3: Easy to run and to check
-
-| Item | Notes |
-|---|---|
-| **Docker Compose** | One command starts the API and Ollama, and pulls the models. |
-| **README** | What AskMyDocs does, an architecture diagram, how to run it, example questions. |
-| **GitHub and CI** | GitHub Actions runs build, tests and the commit-message check on every push. |
-| **Code quality in CI** | SonarQube Cloud and a test-coverage report, with badges in the README. |
-| **Decision records** | Short notes in `docs/adr/` on the main choices (Ollama, spec-first, Clean Architecture) and their trade-offs. |
-
-## Phase 4: Production quality
+## Phase 2: Answering questions (RAG)
 
 | # | Item | Notes |
 |---|---|---|
-| 007 | **Resilience and health** | Retries and timeouts for Ollama calls (`Microsoft.Extensions.Http.Resilience`), a `/health` endpoint that checks Ollama, consistent error responses (ProblemDetails), structured logging. |
-| 008 | **Persistent vector store** | Keep vectors between restarts (SQLite or PostgreSQL with pgvector), and re-index only documents that changed. |
-| 009 | **Answer quality evaluation** | A fixed set of questions with known answers from the sample documents. A test reports how many come back right, so a change of model or chunk size can be measured, not guessed. |
+| [004](004-ask-endpoint.md) | **`/ask` endpoint** | Index documents, find the closest chunks, answer from them with sources. Includes the prompt-injection baseline (see [Security](#security)). |
+| 007 | **Dutch documents and a multilingual model** | The VTLB report and other public Dutch financial documents as the main dataset; a multilingual embedding model (for example `bge-m3`); answers in the language of the question |
 
-## Phase 5: More languages and sources
-
-| # | Item | Notes |
-|---|---|---|
-| 010 | **Second language (Dutch)** | Switch to a multilingual embedding model (for example `bge-m3`) and answer in the language of the question. Changing the embedding model means re-indexing everything: vectors from different models can't be compared. |
-| 011 | **Web pages as a source** | Read a configured list of URLs (for example a Dutch public report), extract the main text from the HTML, cache it, and respect `robots.txt`. Stronger prompt-injection defences and SSRF protection (see below). Page content is fetched at runtime and never committed, because it belongs to its publisher. |
-
-## Optional
+## Phase 3: Measure and run anywhere
 
 | # | Item | Notes |
 |---|---|---|
-| 012 | **Azure OpenAI provider** | A second implementation of the same interfaces, chosen by a setting. Shows the Clean Architecture paying off. |
+| 008 | **Answer quality evaluation** | A fixed set of questions with known answers. Scores faithfulness (is the answer supported by the sources?), relevance and source accuracy, so changes are measured, not guessed. Runs in CI. |
+| — | **Docker Compose** | One command starts the API and Ollama |
+| — | **GitHub Actions CI** | ruff, mypy, import-linter, pytest and the evaluation on every push |
+| — | **README and decision records** | Starts with the problem, not the technology; ADRs in `docs/adr/` for the main choices |
 
-## Security: prompt injection
+## Phase 4: Production on Azure
 
-Text from a document or web page goes into the model's prompt. If that text says
-"ignore your instructions and …", the model may follow it. This is prompt
-injection, and it can't be fully prevented, only limited. The plan:
+| # | Item | Notes |
+|---|---|---|
+| 009 | **Azure OpenAI provider** | Second implementation of the model interfaces, chosen by a setting |
+| 010 | **Deploy to Azure** | Azure Container Apps, infrastructure as code (Bicep), secrets in Key Vault, a cost budget |
+| 011 | **Observability** | OpenTelemetry traces for every question: retrieval time, model time, tokens and cost; dashboards in Azure Monitor |
+| 012 | **Resilience and health** | Retries and timeouts on model calls, `/health`, consistent error responses, persistent vector store (PostgreSQL with pgvector) |
 
-**From the first `/ask` (spec 004):**
-- Document text is treated as data, never as instructions: it goes in a clearly
-  marked section of the prompt, and the instructions say to ignore any
-  instructions found inside it.
-- The model has no tools and can't take actions, so a successful injection can
-  only change the text of one answer.
-- Answers are returned as plain text with their sources, so a client doesn't
-  render links or images that an injected answer could use to leak data.
-- Tests use sample documents that contain injection attempts, and check that
-  the answer doesn't follow them.
+## Phase 5: Agents and more sources
 
-**When web pages are added (spec 011):**
-- Only URLs from configuration are fetched; users can't send arbitrary URLs.
+| # | Item | Notes |
+|---|---|---|
+| 013 | **Web pages as a source** | A configured list of URLs; main text extracted from the HTML; cached; `robots.txt` respected; SSRF protection (see [Security](#security)) |
+| 014 | **Agentic workflow** | An agent that answers multi-step questions by choosing tools: search documents, and calculations done by plain Python functions (an LLM shouldn't do arithmetic). Read-only tools, a step limit, every step traced. Built by hand first, to understand the loop, before considering a framework. |
+| 015 | **Credit proposal assistant** | Drafts a section of a credit proposal from synthetic loan documents, with every statement linked to its source; a person reviews and edits the draft |
+
+## Phase 6: Voice and data platform
+
+| # | Item | Notes |
+|---|---|---|
+| 016 | **Voice questions** | Speech to text (Whisper, running locally), the existing `/ask`, then text to speech for the answer. Measures end-to-end latency, which matters most for voice. |
+| 017 | **Databricks** | Run document ingestion and the evaluation as Databricks jobs, and compare with running them in the app |
+| 018 | **Fine-tuning experiment** | Fine-tune a small embedding model on Dutch financial text and compare it with the base model using the evaluation from 008. The result is reported either way. |
+
+## Throughout: real use
+
+Once `/ask` works on the Dutch documents, a few people try it. Their feedback,
+and what worked and what didn't, goes in `LEARNINGS.md` and drives the next
+issues.
+
+## Security
+
+### Prompt injection
+
+Text from documents and web pages goes into the model's prompt. If that text
+says "ignore your instructions and …", the model may follow it. This can't be
+fully prevented, only limited.
+
+From the first `/ask` (004):
+- Document text is treated as data: it goes in a clearly marked section of the
+  prompt, and the instructions say to ignore instructions found inside it.
+- Answers are plain text with their sources, so a client doesn't render links
+  or images an injected answer could use to leak data.
+- Tests use documents that contain injection attempts.
+
+For web pages (013):
+- Only configured URLs are fetched.
 - SSRF protection: refuse URLs that point at `localhost` or private network
-  addresses, so a URL can't be used to reach internal services such as Ollama.
-- Hidden page text is removed before chunking (hidden elements, zero-width
-  characters), because it's a common way to hide injected instructions.
+  addresses.
+- Hidden page text (hidden elements, zero-width characters) is removed.
 - Limits on page size and fetch time.
+
+For the agent (014):
+- Tools are read-only; nothing the agent does changes data or contacts anyone.
+- A fixed step limit, and every tool call is traced.
+- The agent's output is a draft for a person to review, never a decision.
+
+### Data
+
+Only public documents and synthetic data. No real customer or personal data,
+in the repo or in prompts sent to a cloud model.
 
 ## Not planned
 
-To keep the scope focused: no web UI, no user accounts, no document uploads
-through the API, and no chat history. Each could become a spec later if needed.
+No web UI beyond what voice needs, no user accounts, no document uploads through
+the API. Each could become a spec later if needed.
