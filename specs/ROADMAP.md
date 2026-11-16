@@ -53,7 +53,7 @@ Dependencies only point inward: `api` → `infrastructure` → `application` →
 
 | # | Item |
 |---|---|
-| 006 | **Python project setup**: `uv`, `pyproject.toml`, the layout above, ruff, mypy, pytest, import-linter, pre-commit hooks, and the Python section of `CONTRIBUTING.md` |
+| [006](006-python-project-setup.md) | **Python project setup**: `uv`, `pyproject.toml`, the layout above, ruff, mypy, pytest, import-linter, pre-commit hooks, and the Python section of `CONTRIBUTING.md` |
 
 ## Phase 1: Rebuild what exists, test first
 
@@ -79,7 +79,7 @@ Dependencies only point inward: `api` → `infrastructure` → `application` →
 | 008 | **Answer quality evaluation** | A fixed set of questions with known answers. Scores faithfulness (is the answer supported by the sources?), relevance and source accuracy, so changes are measured, not guessed. Runs in CI. |
 | — | **Docker Compose** | One command starts the API and Ollama |
 | — | **GitHub Actions CI** | ruff, mypy, import-linter, pytest and the evaluation on every push |
-| — | **README and decision records** | Starts with the problem, not the technology; ADRs in `docs/adr/` for the main choices |
+| — | **README** | Starts with the problem, not the technology; links the decision records, which are written from the start in [`docs/adr/`](../docs/adr/README.md) |
 
 ## Phase 4: Production on Azure
 
