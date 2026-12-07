@@ -1,6 +1,8 @@
 # 003 — Embeddings
 
-**Status:** Built
+**Status:** Built in .NET; Python rebuild Approved
+**Issue:** #9 (Python rebuild)
+**Decisions:** [ADR 0009](../docs/adr/0009-pydantic-at-the-edges.md) (Pydantic at the edges)
 **Code:** [IEmbeddingService.cs](../AskMyDocs.Core/Embeddings/IEmbeddingService.cs),
 [OllamaEmbeddingService.cs](../AskMyDocs.Core/Embeddings/OllamaEmbeddingService.cs)
 
@@ -30,10 +32,46 @@ Tests use a fake `HttpMessageHandler` in place of Ollama.
 - [ ] Given Ollama replies with an error status, then `EmbedAsync` throws
   `HttpRequestException`.
 - [ ] Starting the API without `Ollama:BaseUrl` fails with a message naming the
-  missing setting.
+  missing setting. (Python: moved to [004](004-ask-endpoint.md), where the API
+  and its settings are built.)
 
 Manual check against real Ollama (not a test): `POST /embed-test?text=hello world`
 in `AskMyDocs.Api.http` returns `{ "length": 768 }`.
+
+## Python
+
+The behaviour above is unchanged; the .NET code is the reference.
+
+- `EmbeddingService` is a `Protocol` in `askmydocs.application.embeddings`, the
+  Python form of an interface: `async def embed(self, text: str) ->
+  list[float]`. Code that needs embeddings depends on it, not on Ollama.
+- `OllamaEmbeddingService(client, model="nomic-embed-text")` in
+  `askmydocs.infrastructure.ollama` implements it with an `httpx.AsyncClient`
+  whose base URL points at Ollama. The model is a constructor parameter, so
+  [007](ROADMAP.md) can switch to a multilingual model with a setting.
+- Ollama's reply is read into a private Pydantic model, so a reply in an
+  unexpected shape fails with an error naming the field
+  ([ADR 0009](../docs/adr/0009-pydantic-at-the-edges.md)).
+- An error status from Ollama raises `httpx.HTTPStatusError` (the
+  `HttpRequestException` of httpx).
+- Tests replace Ollama with `httpx.MockTransport` (a fake
+  `HttpMessageHandler`) and run async with the anyio pytest plugin, which comes
+  with httpx.
+
+### Acceptance criteria (Python)
+
+Each one gets a test in `tests/unit/infrastructure/test_ollama_embeddings.py`,
+written and seen failing before the code.
+
+- [x] Given some text, when it's embedded, then the request is
+  `POST /api/embed` with JSON `{"model": "nomic-embed-text", "input": text}`.
+- [x] Given Ollama replies with one embedding, then `embed` returns that vector
+  unchanged.
+- [x] Given Ollama replies with an error status, then `embed` raises
+  `httpx.HTTPStatusError`.
+- [ ] Given another model name, then the request uses that model.
+- [ ] `OllamaEmbeddingService` satisfies the `EmbeddingService` protocol (checked
+  by mypy).
 
 ## Out of scope
 
@@ -46,3 +84,5 @@ in `AskMyDocs.Api.http` returns `{ "length": 768 }`.
 - [x] Ollama implementation
 - [x] `/embed-test` endpoint
 - [ ] Add automated tests (with a fake `HttpMessageHandler`)
+- [ ] Python: `EmbeddingService` protocol and `OllamaEmbeddingService`, test
+  first, one criterion at a time
