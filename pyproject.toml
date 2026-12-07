@@ -40,6 +40,8 @@ files = ["src", "tests"]
 
 [tool.importlinter]
 root_package = "askmydocs"
+# Lets contracts name outside packages such as httpx and pydantic.
+include_external_packages = true
 
 [[tool.importlinter.contracts]]
 name = "Clean Architecture: dependencies only point inward"
@@ -51,3 +53,15 @@ layers = [
     "askmydocs.application",
     "askmydocs.domain",
 ]
+
+[[tool.importlinter.contracts]]
+name = "Domain uses no outside packages (ADR 0009)"
+type = "forbidden"
+source_modules = ["askmydocs.domain"]
+forbidden_modules = ["httpx", "pydantic"]
+
+[[tool.importlinter.contracts]]
+name = "Only infrastructure talks HTTP"
+type = "forbidden"
+source_modules = ["askmydocs.application"]
+forbidden_modules = ["httpx"]

@@ -4,8 +4,8 @@ Ask questions about long documents and get answers with their sources, running
 locally.
 
 [![roadmap](https://img.shields.io/badge/roadmap-Phase_1_in_progress-orange)](specs/ROADMAP.md)
-[![specs](https://img.shields.io/badge/specs-2_implemented_·_2_built_·_2_draft-blue)](specs/README.md#specs)
-[![python rebuild](https://img.shields.io/badge/python_rebuild-setup_✓_chunking_✓_embeddings_in_progress-yellowgreen)](#status)
+[![specs](https://img.shields.io/badge/specs-3_implemented_·_1_built_·_2_draft-blue)](specs/README.md#specs)
+[![python rebuild](https://img.shields.io/badge/python_rebuild-setup_✓_chunking_✓_embeddings_✓-green)](#status)
 [![.NET v1](https://img.shields.io/badge/.NET_v1-loading_·_OCR_·_chunking_·_embeddings-512BD4)](#status)
 
 [![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](.python-version)
@@ -54,7 +54,7 @@ stays as the reference until Python does everything it does.
 |---|---|---|---|
 | Project setup and checks | [006](specs/006-python-project-setup.md) | — | ✓ |
 | Text chunking | [002](specs/002-chunking.md) | ✓ tested | ✓ tested |
-| Embeddings | [003](specs/003-embeddings.md) | built | in progress ([#10](https://github.com/SharmaAishna/AskMyDocs/pull/10)) |
+| Embeddings | [003](specs/003-embeddings.md) | built | ✓ tested |
 | Document loading and OCR | [001](specs/001-document-loading.md) | built | planned |
 | Ask a question (`/ask`) | [004](specs/004-ask-endpoint.md) | — | planned |
 
