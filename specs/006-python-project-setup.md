@@ -47,13 +47,14 @@ src/askmydocs/
   infrastructure/__init__.py
   api/__init__.py
 tests/
-  unit/  integration/  evaluation/
+  unit/  integration/
 ```
 
 Each layer folder starts empty apart from `__init__.py`. `py.typed` tells mypy
-the package ships its own type hints. `tests/integration/` and
-`tests/evaluation/` are created with their first test: git doesn't track empty
-folders.
+the package ships its own type hints. `tests/integration/` is created with its
+first test, since git doesn't track empty folders; answer-quality evaluations
+get a top-level `evals/` instead
+([ADR 0010](../docs/adr/0010-grow-the-layout-inside-the-layers.md)).
 
 ### Checks
 

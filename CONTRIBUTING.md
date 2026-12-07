@@ -103,7 +103,8 @@ the reasons for each choice are in [docs/adr/](docs/adr/README.md).
 - Code lives in `src/askmydocs/`, one package per layer: `domain`,
   `application`, `infrastructure`, `api`. The same Clean Architecture rules
   apply; an import-linter contract in `pyproject.toml` enforces them.
-- Tests live in `tests/unit/`, `tests/integration/` and `tests/evaluation/`.
+- Tests live in `tests/unit/` and `tests/integration/`; answer-quality
+  evaluations will live in `evals/` (see the Layout in `specs/ROADMAP.md`).
   They are plain functions named as `snake_case` sentences after the `test_`
   prefix, for example `test_text_with_no_words_gives_no_chunks`.
 - Tests don't need Ollama or the network: HTTP is faked with
