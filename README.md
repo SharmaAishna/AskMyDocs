@@ -3,27 +3,27 @@
 Ask questions about long documents and get answers with their sources, running
 locally.
 
-![roadmap](https://img.shields.io/badge/roadmap-Phase_1_in_progress-orange)
-![specs](https://img.shields.io/badge/specs-2_implemented_·_2_built_·_2_draft-blue)
-![python rebuild](https://img.shields.io/badge/python_rebuild-setup_✓_chunking_✓_embeddings_in_progress-yellowgreen)
-![.NET v1](https://img.shields.io/badge/.NET_v1-loading_·_OCR_·_chunking_·_embeddings-512BD4)
+[![roadmap](https://img.shields.io/badge/roadmap-Phase_1_in_progress-orange)](specs/ROADMAP.md)
+[![specs](https://img.shields.io/badge/specs-2_implemented_·_2_built_·_2_draft-blue)](specs/README.md#specs)
+[![python rebuild](https://img.shields.io/badge/python_rebuild-setup_✓_chunking_✓_embeddings_in_progress-yellowgreen)](#status)
+[![.NET v1](https://img.shields.io/badge/.NET_v1-loading_·_OCR_·_chunking_·_embeddings-512BD4)](#status)
 
-![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
-![.NET](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)
-![uv](https://img.shields.io/badge/packages-uv-DE5FE9)
-![ruff](https://img.shields.io/badge/lint-ruff-D7FF64)
-![mypy](https://img.shields.io/badge/types-mypy_strict-2A6DB2)
-![pytest](https://img.shields.io/badge/tests-pytest-0A9EDC?logo=pytest&logoColor=white)
-![Ollama](https://img.shields.io/badge/models-Ollama_(local)-000000?logo=ollama&logoColor=white)
+[![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](.python-version)
+[![.NET](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)](Directory.Build.props)
+[![uv](https://img.shields.io/badge/packages-uv-DE5FE9)](docs/adr/0002-manage-python-with-uv.md)
+[![ruff](https://img.shields.io/badge/lint-ruff-D7FF64)](docs/adr/0006-ruff-for-python-files-only.md)
+[![mypy](https://img.shields.io/badge/types-mypy_strict-2A6DB2)](docs/adr/0005-strict-type-checking-with-mypy.md)
+[![pytest](https://img.shields.io/badge/tests-pytest-0A9EDC?logo=pytest&logoColor=white)](tests/)
+[![Ollama](https://img.shields.io/badge/models-Ollama_(local)-000000?logo=ollama&logoColor=white)](https://ollama.com)
 
 [![spec-first](https://img.shields.io/badge/process-spec--first-555)](specs/README.md)
 [![TDD](https://img.shields.io/badge/tests-written_first_(TDD)-555)](specs/README.md#test-driven-development-required)
 [![Clean Architecture](https://img.shields.io/badge/architecture-Clean_(import--linter)-555)](docs/adr/0004-enforce-layers-with-import-linter.md)
 [![ADRs](https://img.shields.io/badge/decision_records-8-555)](docs/adr/README.md)
 
-![open issues](https://img.shields.io/github/issues/SharmaAishna/AskMyDocs)
-![open PRs](https://img.shields.io/github/issues-pr/SharmaAishna/AskMyDocs)
-![last commit](https://img.shields.io/github/last-commit/SharmaAishna/AskMyDocs)
+[![open issues](https://img.shields.io/github/issues/SharmaAishna/AskMyDocs)](https://github.com/SharmaAishna/AskMyDocs/issues)
+[![open PRs](https://img.shields.io/github/issues-pr/SharmaAishna/AskMyDocs)](https://github.com/SharmaAishna/AskMyDocs/pulls)
+[![last commit](https://img.shields.io/github/last-commit/SharmaAishna/AskMyDocs)](https://github.com/SharmaAishna/AskMyDocs/commits/main)
 
 ## The problem
 
