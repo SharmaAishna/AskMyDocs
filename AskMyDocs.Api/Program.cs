@@ -56,4 +56,4 @@ app.MapPost("/chunk-test", async (DocumentLoader loader, TextChunker chunker, IW
     });
 });
 
-app.Run();
+await app.RunAsync();
