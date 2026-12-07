@@ -59,7 +59,7 @@ Dependencies only point inward: `api` → `infrastructure` → `application` →
 
 | # | Item | Notes |
 |---|---|---|
-| [002](002-chunking.md) | Chunking | Smallest and pure logic: the first feature to port |
+| [002](002-chunking.md) ✓ | Chunking | Smallest and pure logic: the first feature to port |
 | [003](003-embeddings.md) | Embeddings via Ollama | Async HTTP, faked in tests |
 | [001](001-document-loading.md) | Document loading with OCR | pypdf for text pages, Ollama vision model for scanned pages |
 | [005](005-clean-architecture.md) | Clean Architecture rules | Rewritten for Python: import-linter contracts instead of reflection tests |
