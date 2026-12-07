@@ -487,3 +487,9 @@ $RECYCLE.BIN/
 # Personal Claude Code files (not shared)
 .claude/settings.local.json
 CLAUDE.local.md
+
+# Python (uv, pytest, mypy, ruff)
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

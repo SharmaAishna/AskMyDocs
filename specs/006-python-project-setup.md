@@ -102,7 +102,7 @@ seen failing, then passing.
 
 - [ ] Given a fresh clone, when `uv sync` runs, then Python 3.13 and every
   locked dependency are installed, and `uv run pytest` passes.
-- [ ] A smoke test imports `askmydocs`; it fails before the package exists and
+- [x] A smoke test imports `askmydocs`; it fails before the package exists and
   passes after.
 - [ ] Given a module in `domain` that imports from `infrastructure`, then
   `uv run lint-imports` fails; with the import removed, it passes.
@@ -120,14 +120,14 @@ seen failing, then passing.
 
 ## Tasks
 
-- [ ] Install `uv` (`brew install uv`); `uv init` with the `src/` layout and
+- [x] Install `uv` (`brew install uv`); `uv init` with the `src/` layout and
   Python 3.13
-- [ ] Smoke test, seen failing, then the package
+- [x] Smoke test, seen failing, then the package
 - [ ] ruff, with the rule set above
 - [ ] mypy strict over `src` and `tests`
 - [ ] import-linter layers contract, seen failing with a bad import
 - [ ] `.githooks/pre-commit` running the five checks
-- [ ] `.gitignore` entries for `.venv/`, `.mypy_cache/`, `.ruff_cache/`,
+- [x] `.gitignore` entries for `.venv/`, `.mypy_cache/`, `.ruff_cache/`,
   `.pytest_cache/`
 - [ ] Python section in `CONTRIBUTING.md`; update `specs/README.md`
 - [ ] Tick 006 in `ROADMAP.md`

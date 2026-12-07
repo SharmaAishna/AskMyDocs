@@ -1,0 +1,19 @@
+[project]
+name = "askmydocs"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# A warning (such as a deprecation) fails the test run instead of scrolling past.
+filterwarnings = ["error"]
