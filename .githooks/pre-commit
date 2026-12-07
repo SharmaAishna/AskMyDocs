@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Runs the Python checks before every commit and refuses the commit if any
+# fails. See specs/006-python-project-setup.md and docs/adr/0008.
+# Turn it on once per clone:  git config core.hooksPath .githooks
+#
+# The checks run on the working tree, not only on the staged files.
+# They run with `uv run --locked`, so a uv.lock that doesn't match
+# pyproject.toml fails the commit instead of being silently rewritten.
+
+# Apps started from the macOS Dock (such as VS Code) get a minimal PATH,
+# so also look where uv is usually installed.
+PATH="$PATH:/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin"
+
+if ! command -v uv > /dev/null; then
+    echo "Commit rejected by .githooks/pre-commit: uv is not installed." >&2
+    echo "  Install it with: brew install uv" >&2
+    exit 1
+fi
+
+checks=(
+    "ruff format --check"
+    "ruff check"
+    "mypy"
+    "pytest -q"
+    "lint-imports"
+)
+
+failed=()
+for check in "${checks[@]}"; do
+    # Keep the output in a variable instead of piping it, so $? is the
+    # check's own exit code. $check is unquoted on purpose: it splits into
+    # the command and its arguments.
+    output=$(uv run --locked --quiet $check 2>&1)
+    if [ $? -ne 0 ]; then
+        failed+=("$check")
+        echo "--- uv run $check" >&2
+        echo "$output" >&2
+    fi
+done
+
+if [ "${#failed[@]}" -gt 0 ]; then
+    echo "Commit rejected by .githooks/pre-commit. Failed checks:" >&2
+    for check in "${failed[@]}"; do
+        echo "  - uv run $check" >&2
+    done
+    exit 1
+fi

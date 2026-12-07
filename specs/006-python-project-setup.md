@@ -80,6 +80,9 @@ Each runs with one command, and each passes on the empty project:
 - A plain `.githooks/pre-commit` script runs the five checks and refuses the
   commit if any fails. It sits next to `commit-msg`, so there is one place for
   hooks (`core.hooksPath = .githooks`) and no extra tool.
+- Each check runs with `uv run --locked`: a `uv.lock` that doesn't match
+  `pyproject.toml` fails the commit, instead of being rewritten so the checks
+  pass against packages the commit doesn't contain.
 - The `pre-commit` framework isn't used: it refuses to install while
   `core.hooksPath` is set, and would add a second way to configure hooks.
 - Hooks can be skipped with `--no-verify`; CI (Phase 3) runs the same commands
@@ -109,7 +112,7 @@ seen failing, then passing.
 - [x] Given a function with a parameter that has no type hint, then
   `uv run mypy` fails (strict mode is on); with the hint added, it passes.
 - [x] Given an unformatted file, then `uv run ruff format --check` fails.
-- [ ] Given a failing check, when committing, then the commit is refused.
+- [x] Given a failing check, when committing, then the commit is refused.
 
 ## Out of scope
 
@@ -126,7 +129,7 @@ seen failing, then passing.
 - [x] ruff, with the rule set above
 - [x] mypy strict over `src` and `tests`
 - [x] import-linter layers contract, seen failing with a bad import
-- [ ] `.githooks/pre-commit` running the five checks
+- [x] `.githooks/pre-commit` running the five checks
 - [x] `.gitignore` entries for `.venv/`, `.mypy_cache/`, `.ruff_cache/`,
   `.pytest_cache/`
 - [ ] Python section in `CONTRIBUTING.md`; update `specs/README.md`
