@@ -72,3 +72,13 @@ async def test_a_reply_without_an_embedding_is_rejected_clearly() -> None:
     async with fake_ollama(httpx.Response(200, json={"embeddings": []})) as client:
         with pytest.raises(ValidationError, match="embeddings"):
             await OllamaEmbeddingService(client).embed("hello world")
+
+
+@pytest.mark.anyio
+async def test_embedding_uses_the_configured_model() -> None:
+    requests: list[httpx.Request] = []
+
+    async with fake_ollama(httpx.Response(200, json=ONE_EMBEDDING), requests) as client:
+        await OllamaEmbeddingService(client, model="bge-m3").embed("hello world")
+
+    assert json.loads(requests[0].content)["model"] == "bge-m3"

@@ -72,7 +72,7 @@ written and seen failing before the code.
 - [x] Given Ollama replies with no embedding (`{"embeddings": []}`), then
   `embed` raises a `pydantic.ValidationError` naming `embeddings`, not an
   `IndexError`.
-- [ ] Given another model name, then the request uses that model.
+- [x] Given another model name, then the request uses that model.
 - [ ] `OllamaEmbeddingService` satisfies the `EmbeddingService` protocol (checked
   by mypy).
 
