@@ -483,3 +483,7 @@ $RECYCLE.BIN/
 
 # OCR results cached by DocumentLoader
 .ocr-cache/
+
+# Personal Claude Code files (not shared)
+.claude/settings.local.json
+CLAUDE.local.md
