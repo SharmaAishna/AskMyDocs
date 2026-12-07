@@ -53,3 +53,14 @@ async def test_embedding_returns_the_vector_from_ollama() -> None:
         vector = await OllamaEmbeddingService(client).embed("hello world")
 
     assert vector == [0.1, 0.2, 0.3]
+
+
+@pytest.mark.anyio
+async def test_an_error_from_ollama_raises_an_http_error() -> None:
+    not_found = httpx.Response(
+        404, json={"error": 'model "nomic-embed-text" not found'}
+    )
+
+    async with fake_ollama(not_found) as client:
+        with pytest.raises(httpx.HTTPStatusError, match="404"):
+            await OllamaEmbeddingService(client).embed("hello world")
