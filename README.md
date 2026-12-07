@@ -124,3 +124,9 @@ To turn on the commit checks after cloning:
 Prompt injection (instructions hidden inside documents) is limited by design;
 see [Security in the roadmap](specs/ROADMAP.md#security) and the
 [security policy](SECURITY.md) for how to report a problem privately.
+
+## License
+
+Copyright (c) 2026 Aishna Sharma. All rights reserved: you're welcome to read
+and evaluate the code, but not to reuse or redistribute it without permission.
+See [LICENSE](LICENSE).
