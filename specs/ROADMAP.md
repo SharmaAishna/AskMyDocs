@@ -53,7 +53,7 @@ Dependencies only point inward: `api` → `infrastructure` → `application` →
 
 | # | Item |
 |---|---|
-| [006](006-python-project-setup.md) | **Python project setup**: `uv`, `pyproject.toml`, the layout above, ruff, mypy, pytest, import-linter, pre-commit hooks, and the Python section of `CONTRIBUTING.md` |
+| [006](006-python-project-setup.md) ✓ | **Python project setup**: `uv`, `pyproject.toml`, the layout above, ruff, mypy, pytest, import-linter, pre-commit hooks, and the Python section of `CONTRIBUTING.md` |
 
 ## Phase 1: Rebuild what exists, test first
 
