@@ -7,6 +7,7 @@ dependencies = []
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
+    "ruff>=0.17.6",
 ]
 
 [build-system]
@@ -17,3 +18,13 @@ build-backend = "uv_build"
 testpaths = ["tests"]
 # A warning (such as a deprecation) fails the test run instead of scrolling past.
 filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py313"
+# Python code only: ruff can also format Markdown, but specs and ADRs are prose.
+include = ["src/**/*.py", "tests/**/*.py"]
+
+[tool.ruff.lint]
+# Defaults (E, F) plus import sorting, pyupgrade, bugbear, simplify, pytest style.
+select = ["E", "F", "I", "UP", "B", "SIM", "PT"]

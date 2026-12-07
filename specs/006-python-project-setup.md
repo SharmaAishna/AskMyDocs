@@ -108,7 +108,7 @@ seen failing, then passing.
   `uv run lint-imports` fails; with the import removed, it passes.
 - [ ] Given a function with a parameter that has no type hint, then
   `uv run mypy` fails (strict mode is on); with the hint added, it passes.
-- [ ] Given an unformatted file, then `uv run ruff format --check` fails.
+- [x] Given an unformatted file, then `uv run ruff format --check` fails.
 - [ ] Given a failing check, when committing, then the commit is refused.
 
 ## Out of scope
@@ -123,7 +123,7 @@ seen failing, then passing.
 - [x] Install `uv` (`brew install uv`); `uv init` with the `src/` layout and
   Python 3.13
 - [x] Smoke test, seen failing, then the package
-- [ ] ruff, with the rule set above
+- [x] ruff, with the rule set above
 - [ ] mypy strict over `src` and `tests`
 - [ ] import-linter layers contract, seen failing with a bad import
 - [ ] `.githooks/pre-commit` running the five checks
