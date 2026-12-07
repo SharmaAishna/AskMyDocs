@@ -1,8 +1,10 @@
 # 006 — Python project setup
 
-**Status:** Approved
+**Status:** Implemented
 **Issue:** #3
-**Code:** _`pyproject.toml`, `uv.lock`, `src/askmydocs/`, `tests/`, once they exist_
+**Code:** [pyproject.toml](../pyproject.toml), [uv.lock](../uv.lock),
+[src/askmydocs/](../src/askmydocs/), [.githooks/pre-commit](../.githooks/pre-commit)
+**Tests:** [tests/unit/test_smoke.py](../tests/unit/test_smoke.py)
 **Decisions:** [ADR 0001](../docs/adr/0001-rebuild-in-python.md) (Python rebuild),
 [0002](../docs/adr/0002-manage-python-with-uv.md) (uv),
 [0003](../docs/adr/0003-src-layout-with-layer-packages.md) (src layout),
@@ -103,7 +105,7 @@ running the Python tests alongside `dotnet test`.
 Setup has no behaviour of its own, so each criterion is a check that is first
 seen failing, then passing.
 
-- [ ] Given a fresh clone, when `uv sync` runs, then Python 3.13 and every
+- [x] Given a fresh clone, when `uv sync` runs, then Python 3.13 and every
   locked dependency are installed, and `uv run pytest` passes.
 - [x] A smoke test imports `askmydocs`; it fails before the package exists and
   passes after.
@@ -132,5 +134,5 @@ seen failing, then passing.
 - [x] `.githooks/pre-commit` running the five checks
 - [x] `.gitignore` entries for `.venv/`, `.mypy_cache/`, `.ruff_cache/`,
   `.pytest_cache/`
-- [ ] Python section in `CONTRIBUTING.md`; update `specs/README.md`
-- [ ] Tick 006 in `ROADMAP.md`
+- [x] Python section in `CONTRIBUTING.md`; update `specs/README.md`
+- [x] Tick 006 in `ROADMAP.md`
