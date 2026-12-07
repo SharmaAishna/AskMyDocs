@@ -9,6 +9,7 @@ import httpx
 import pytest
 from pydantic import ValidationError
 
+from askmydocs.application.embeddings import EmbeddingService
 from askmydocs.infrastructure.ollama import OllamaEmbeddingService
 
 ONE_EMBEDDING = {"embeddings": [[0.1, 0.2, 0.3]]}
@@ -82,3 +83,11 @@ async def test_embedding_uses_the_configured_model() -> None:
         await OllamaEmbeddingService(client, model="bge-m3").embed("hello world")
 
     assert json.loads(requests[0].content)["model"] == "bge-m3"
+
+
+@pytest.mark.anyio
+async def test_the_ollama_service_is_an_embedding_service() -> None:
+    async with fake_ollama(httpx.Response(200, json=ONE_EMBEDDING)) as client:
+        service: EmbeddingService = OllamaEmbeddingService(client)
+
+        assert await service.embed("hello world") == [0.1, 0.2, 0.3]
