@@ -37,9 +37,10 @@ Rules:
 
 - No production code without a failing test that needs it. That includes bug
   fixes: first write a test that shows the bug, then fix it.
-- Tests run with `dotnet test` and must not need Ollama or the network. Use
-  fakes for `IEmbeddingService` and `IOcrService`, or a fake
-  `HttpMessageHandler` for the Ollama clients.
+- Tests run with `dotnet test` for .NET and `uv run pytest` for Python, and
+  must not need Ollama or the network. Use fakes for `IEmbeddingService` and
+  `IOcrService`, or a fake `HttpMessageHandler` for the Ollama clients; in
+  Python, `httpx.MockTransport` or a fake matching the `Protocol`.
 - A request in `AskMyDocs.Api.http` is a useful manual check against real
   Ollama, but it doesn't replace a test.
 - Specs 001–003 were built before this rule. Their tests are written after the
@@ -84,4 +85,4 @@ What's planned next, and in what order, is in [ROADMAP.md](ROADMAP.md).
 | [003](003-embeddings.md) | Embeddings | Built |
 | [004](004-ask-endpoint.md) | Ask a question (`/ask`) | Draft |
 | [005](005-clean-architecture.md) | Clean Architecture | Draft |
-| [006](006-python-project-setup.md) | Python project setup | Approved |
+| [006](006-python-project-setup.md) | Python project setup | Implemented |

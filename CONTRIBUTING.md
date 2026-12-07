@@ -7,6 +7,11 @@ themselves.
 - `AskMyDocs.Core`: loading, OCR, chunking and embeddings
 - `AskMyDocs.Api`: ASP.NET minimal API that wires them together
 
+It is being rebuilt in Python, feature by feature from the specs
+([ADR 0001](docs/adr/0001-rebuild-in-python.md)). The Python code is in
+`src/askmydocs/`; see [Python](#python) below. The .NET code is removed once
+Python does everything it does.
+
 ## Clean Architecture
 
 Dependencies only point inward: Api → Infrastructure → Application → Domain.
@@ -87,3 +92,32 @@ dotnet test
 Tests live in `AskMyDocs.Tests` (xUnit), in folders matching `AskMyDocs.Core`.
 Test names are PascalCase sentences without underscores, for example
 `TextWithNoWordsGivesNoChunks`.
+
+## Python
+
+Set up in [specs/006-python-project-setup.md](specs/006-python-project-setup.md);
+the reasons for each choice are in [docs/adr/](docs/adr/README.md).
+
+- `uv` manages Python 3.13, the virtual environment and dependencies. Run
+  `uv sync` once after cloning; run every tool through `uv run`.
+- Code lives in `src/askmydocs/`, one package per layer: `domain`,
+  `application`, `infrastructure`, `api`. The same Clean Architecture rules
+  apply; an import-linter contract in `pyproject.toml` enforces them.
+- Tests live in `tests/unit/`, `tests/integration/` and `tests/evaluation/`.
+  They are plain functions named as `snake_case` sentences after the `test_`
+  prefix, for example `test_text_with_no_words_gives_no_chunks`.
+- Tests don't need Ollama or the network: HTTP is faked with
+  `httpx.MockTransport`, or a fake matching the `Protocol` the code needs is
+  passed in.
+- Every function has type hints; mypy runs in strict mode.
+
+The five checks, which [.githooks/pre-commit](.githooks/pre-commit) runs before
+every commit:
+
+```
+uv run ruff format --check
+uv run ruff check
+uv run mypy
+uv run pytest
+uv run lint-imports
+```
