@@ -7,6 +7,7 @@ import json
 
 import httpx
 import pytest
+from pydantic import ValidationError
 
 from askmydocs.infrastructure.ollama import OllamaEmbeddingService
 
@@ -63,4 +64,11 @@ async def test_an_error_from_ollama_raises_an_http_error() -> None:
 
     async with fake_ollama(not_found) as client:
         with pytest.raises(httpx.HTTPStatusError, match="404"):
+            await OllamaEmbeddingService(client).embed("hello world")
+
+
+@pytest.mark.anyio
+async def test_a_reply_without_an_embedding_is_rejected_clearly() -> None:
+    async with fake_ollama(httpx.Response(200, json={"embeddings": []})) as client:
+        with pytest.raises(ValidationError, match="embeddings"):
             await OllamaEmbeddingService(client).embed("hello world")
