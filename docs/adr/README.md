@@ -30,3 +30,4 @@ A decision that is replaced isn't edited or deleted: its status becomes
 | [0006](0006-ruff-for-python-files-only.md) | Format and lint with ruff, on Python files only | Accepted |
 | [0007](0007-python-test-naming.md) | Name Python tests as snake_case sentences | Accepted |
 | [0008](0008-git-hooks-as-plain-scripts.md) | Run pre-commit checks from a plain script in `.githooks` | Accepted |
+| [0010](0010-grow-the-layout-inside-the-layers.md) | Grow the layout by capability, inside the Clean Architecture layers | Accepted |

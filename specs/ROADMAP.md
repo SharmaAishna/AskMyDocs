@@ -36,14 +36,37 @@ customer data.
 
 ## Layout
 
+The layout grows with the product: each folder is added by the spec that first
+needs it, named by capability inside the Clean Architecture layers
+([ADR 0010](../docs/adr/0010-grow-the-layout-inside-the-layers.md)). ✓ marks
+what exists today; the number is the spec that adds the rest.
+
 ```
 src/askmydocs/
-  domain/          documents, chunks, rules; imports nothing from the layers below
-  application/     use cases and the interfaces (Protocols) they need
-  infrastructure/  Ollama, Azure OpenAI, PDF, web pages, storage
-  api/             FastAPI app; wires everything together
-tests/
-  unit/  integration/  evaluation/
+  domain/                  ✓ pure rules; no outside packages
+    chunking.py            ✓ 002
+    documents.py             001   document and page types
+  application/             ✓ use cases and the Protocols they need
+    embeddings.py            003   EmbeddingService protocol
+    rag/                     004   ingestion and retrieval use cases
+    prompts/                 004   versioned prompt templates
+    agents/                  014   agent loop with step, time and cost limits
+    tools/                   014   typed, read-only tools the agent may call
+  infrastructure/          ✓ everything that talks to the outside world
+    ollama.py                003   embeddings via Ollama; chat in 004
+    documents/               001   PDF text and OCR
+    providers/               009   Azure OpenAI next to Ollama, chosen by a setting
+    observability/           011   OpenTelemetry traces and metrics
+    persistence/             012   vector store: PostgreSQL with pgvector
+    web/                     013   configured web pages, with SSRF checks
+  api/                     ✓ FastAPI app; wires everything together
+    main.py, routes.py,      004
+    schemas.py, settings.py
+tests/                     ✓ fast, offline: unit/ ✓, integration/ (004)
+evals/                       008   datasets, scorers, runners for answer quality
+deploy/                      P3    Dockerfile, Docker Compose; infra/ Bicep in 010
+.github/workflows/           P3    CI: the checks and the evaluation
+.env.example                 004   setting names with placeholders, no secrets
 ```
 
 Dependencies only point inward: `api` → `infrastructure` → `application` →
@@ -146,5 +169,6 @@ in the repo or in prompts sent to a cloud model.
 
 ## Not planned
 
-No web UI beyond what voice needs, no user accounts, no document uploads through
-the API. Each could become a spec later if needed.
+No web UI beyond what voice needs, no user accounts (so no authentication or
+roles), no background job queues, no document uploads through the API. Each
+could become a spec later if needed.

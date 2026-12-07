@@ -19,7 +19,7 @@ locally.
 [![spec-first](https://img.shields.io/badge/process-spec--first-555)](specs/README.md)
 [![TDD](https://img.shields.io/badge/tests-written_first_(TDD)-555)](specs/README.md#test-driven-development-required)
 [![Clean Architecture](https://img.shields.io/badge/architecture-Clean_(import--linter)-555)](docs/adr/0004-enforce-layers-with-import-linter.md)
-[![ADRs](https://img.shields.io/badge/decision_records-8-555)](docs/adr/README.md)
+[![ADRs](https://img.shields.io/badge/decision_records-9-555)](docs/adr/README.md)
 
 ## The problem
 
