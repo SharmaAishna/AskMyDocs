@@ -69,6 +69,9 @@ written and seen failing before the code.
   unchanged.
 - [x] Given Ollama replies with an error status, then `embed` raises
   `httpx.HTTPStatusError`.
+- [x] Given Ollama replies with no embedding (`{"embeddings": []}`), then
+  `embed` raises a `pydantic.ValidationError` naming `embeddings`, not an
+  `IndexError`.
 - [ ] Given another model name, then the request uses that model.
 - [ ] `OllamaEmbeddingService` satisfies the `EmbeddingService` protocol (checked
   by mypy).
