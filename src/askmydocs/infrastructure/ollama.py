@@ -3,13 +3,13 @@
 from dataclasses import dataclass
 
 import httpx
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class _EmbedResponse(BaseModel):
     """The part of Ollama's /api/embed reply we use: one vector per input."""
 
-    embeddings: list[list[float]]
+    embeddings: list[list[float]] = Field(min_length=1)
 
 
 @dataclass(frozen=True)
