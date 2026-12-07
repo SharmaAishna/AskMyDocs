@@ -73,7 +73,7 @@ written and seen failing before the code.
   `embed` raises a `pydantic.ValidationError` naming `embeddings`, not an
   `IndexError`.
 - [x] Given another model name, then the request uses that model.
-- [ ] `OllamaEmbeddingService` satisfies the `EmbeddingService` protocol (checked
+- [x] `OllamaEmbeddingService` satisfies the `EmbeddingService` protocol (checked
   by mypy).
 
 ## Out of scope
