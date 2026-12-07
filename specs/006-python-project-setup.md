@@ -106,7 +106,7 @@ seen failing, then passing.
   passes after.
 - [ ] Given a module in `domain` that imports from `infrastructure`, then
   `uv run lint-imports` fails; with the import removed, it passes.
-- [ ] Given a function with a parameter that has no type hint, then
+- [x] Given a function with a parameter that has no type hint, then
   `uv run mypy` fails (strict mode is on); with the hint added, it passes.
 - [x] Given an unformatted file, then `uv run ruff format --check` fails.
 - [ ] Given a failing check, when committing, then the commit is refused.
@@ -124,7 +124,7 @@ seen failing, then passing.
   Python 3.13
 - [x] Smoke test, seen failing, then the package
 - [x] ruff, with the rule set above
-- [ ] mypy strict over `src` and `tests`
+- [x] mypy strict over `src` and `tests`
 - [ ] import-linter layers contract, seen failing with a bad import
 - [ ] `.githooks/pre-commit` running the five checks
 - [x] `.gitignore` entries for `.venv/`, `.mypy_cache/`, `.ruff_cache/`,
