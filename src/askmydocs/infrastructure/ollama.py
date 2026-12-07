@@ -26,5 +26,6 @@ class OllamaEmbeddingService:
         response = await self.client.post(
             "/api/embed", json={"model": self.model, "input": text}
         )
+        response.raise_for_status()
         reply = _EmbedResponse.model_validate_json(response.content)
         return reply.embeddings[0]
