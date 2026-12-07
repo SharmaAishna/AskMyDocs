@@ -1,10 +1,13 @@
 # 003 — Embeddings
 
-**Status:** Built in .NET; Python rebuild Approved
+**Status:** Implemented in Python; built in .NET (its tests are still to write)
 **Issue:** #9 (Python rebuild)
 **Decisions:** [ADR 0009](../docs/adr/0009-pydantic-at-the-edges.md) (Pydantic at the edges)
+**Tests:** [test_ollama_embeddings.py](../tests/unit/infrastructure/test_ollama_embeddings.py)
 **Code:** [IEmbeddingService.cs](../AskMyDocs.Core/Embeddings/IEmbeddingService.cs),
-[OllamaEmbeddingService.cs](../AskMyDocs.Core/Embeddings/OllamaEmbeddingService.cs)
+[OllamaEmbeddingService.cs](../AskMyDocs.Core/Embeddings/OllamaEmbeddingService.cs),
+[embeddings.py](../src/askmydocs/application/embeddings.py),
+[ollama.py](../src/askmydocs/infrastructure/ollama.py)
 
 ## Goal
 
@@ -75,6 +78,9 @@ written and seen failing before the code.
 - [x] Given another model name, then the request uses that model.
 - [x] `OllamaEmbeddingService` satisfies the `EmbeddingService` protocol (checked
   by mypy).
+- [x] import-linter refuses `httpx` or `pydantic` imported in `domain`, and
+  `httpx` imported in `application`, as
+  [ADR 0009](../docs/adr/0009-pydantic-at-the-edges.md) requires.
 
 ## Out of scope
 

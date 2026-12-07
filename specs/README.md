@@ -82,7 +82,7 @@ What's planned next, and in what order, is in [ROADMAP.md](ROADMAP.md).
 |---|---|---|
 | [001](001-document-loading.md) | Document loading and OCR | Built |
 | [002](002-chunking.md) | Text chunking | Implemented (.NET and Python) |
-| [003](003-embeddings.md) | Embeddings | Built |
+| [003](003-embeddings.md) | Embeddings | Implemented (Python); built (.NET) |
 | [004](004-ask-endpoint.md) | Ask a question (`/ask`) | Draft |
 | [005](005-clean-architecture.md) | Clean Architecture | Draft |
 | [006](006-python-project-setup.md) | Python project setup | Implemented |
