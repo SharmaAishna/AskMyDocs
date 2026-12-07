@@ -493,3 +493,4 @@ CLAUDE.local.md
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.import_linter_cache/
