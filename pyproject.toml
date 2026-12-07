@@ -6,6 +6,7 @@ dependencies = []
 
 [dependency-groups]
 dev = [
+    "import-linter>=2.17",
     "mypy>=2.4.1",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
@@ -33,3 +34,17 @@ select = ["E", "F", "I", "UP", "B", "SIM", "PT"]
 [tool.mypy]
 strict = true
 files = ["src", "tests"]
+
+[tool.importlinter]
+root_package = "askmydocs"
+
+[[tool.importlinter.contracts]]
+name = "Clean Architecture: dependencies only point inward"
+type = "layers"
+# Highest first. A layer may import the layers below it, never the ones above.
+layers = [
+    "askmydocs.api",
+    "askmydocs.infrastructure",
+    "askmydocs.application",
+    "askmydocs.domain",
+]

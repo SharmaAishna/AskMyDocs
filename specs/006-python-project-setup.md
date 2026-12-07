@@ -104,7 +104,7 @@ seen failing, then passing.
   locked dependency are installed, and `uv run pytest` passes.
 - [x] A smoke test imports `askmydocs`; it fails before the package exists and
   passes after.
-- [ ] Given a module in `domain` that imports from `infrastructure`, then
+- [x] Given a module in `domain` that imports from `infrastructure`, then
   `uv run lint-imports` fails; with the import removed, it passes.
 - [x] Given a function with a parameter that has no type hint, then
   `uv run mypy` fails (strict mode is on); with the hint added, it passes.
@@ -125,7 +125,7 @@ seen failing, then passing.
 - [x] Smoke test, seen failing, then the package
 - [x] ruff, with the rule set above
 - [x] mypy strict over `src` and `tests`
-- [ ] import-linter layers contract, seen failing with a bad import
+- [x] import-linter layers contract, seen failing with a bad import
 - [ ] `.githooks/pre-commit` running the five checks
 - [x] `.gitignore` entries for `.venv/`, `.mypy_cache/`, `.ruff_cache/`,
   `.pytest_cache/`
