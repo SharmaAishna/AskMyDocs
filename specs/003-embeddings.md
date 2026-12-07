@@ -67,7 +67,7 @@ written and seen failing before the code.
   `POST /api/embed` with JSON `{"model": "nomic-embed-text", "input": text}`.
 - [x] Given Ollama replies with one embedding, then `embed` returns that vector
   unchanged.
-- [ ] Given Ollama replies with an error status, then `embed` raises
+- [x] Given Ollama replies with an error status, then `embed` raises
   `httpx.HTTPStatusError`.
 - [ ] Given another model name, then the request uses that model.
 - [ ] `OllamaEmbeddingService` satisfies the `EmbeddingService` protocol (checked
